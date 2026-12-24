@@ -72,7 +72,7 @@ int main(void)
             {
                 printf("Loop%ld: ADC CH0 Value: %d mV\r\n",
                        (unsigned long)i,
-                       ((adcConvValue[i] * 3300U) / 4095U));
+                       ((adcConvValue[i] * 5000U) / 4095U));
             }
         }
         if (adcFinishFlg)

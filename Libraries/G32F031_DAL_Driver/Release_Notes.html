@@ -97,6 +97,27 @@
 
 <h1 id="update-history">Update History</h1>
 
+<!-- V1.0.2 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v102">
+    <label for="collapse-v102">V1.0.2 / 26-November-2026</label>
+    <div class="content">
+        <h2 id="main-changes-v102">Main Changes</h2>
+        <ul>
+            <li><strong>ATMR</strong>
+                <ul>
+                    <li>Added break filter, analog break filter and break source to <strong>DDL_ATMR_BDT_Init</strong> and <strong>DDL_ATMR_BDT_StructInit</strong>. These fields are written while the break function is disabled.</li>
+                </ul>
+            </li>
+            <li><strong>LPTMR</strong>
+                <ul>
+                    <li>Fixed <strong>DDL_LPTMR_Init</strong> so the parameter check validates the LPTMR instance. The previous <strong>uint16_t</strong> prescaler comparison was always true and produced IAR warning Pe060.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
 <!-- V1.0.1 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v101">

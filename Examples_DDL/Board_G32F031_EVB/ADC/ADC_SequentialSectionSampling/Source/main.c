@@ -69,7 +69,7 @@ int main(void)
             /* Read ADC conversion value */
             printf(
                 "SEQ1 ADC CH0(PA7) Value: %ld mV\r\n",
-                (unsigned long)(DDL_ADC_SEQ_ReadConversionData(ADC, DDL_ADC_REG_RANK_1) * 3300U) /
+                (unsigned long)(DDL_ADC_SEQ_ReadConversionData(ADC, DDL_ADC_REG_RANK_1) * 5000U) /
                     4095U);
         }
         if (seg2_flag == 1)
@@ -78,11 +78,11 @@ int main(void)
             /* Read ADC conversion value */
             printf(
                 "SEQ2 ADC CH1(PA8) Value: %ld mV\r\n",
-                (unsigned long)(DDL_ADC_SEQ_ReadConversionData(ADC, DDL_ADC_REG_RANK_2) * 3300U) /
+                (unsigned long)(DDL_ADC_SEQ_ReadConversionData(ADC, DDL_ADC_REG_RANK_2) * 5000U) /
                     4095U);
             printf(
                 "SEQ2 ADC CH0(PA7) Value: %ld mV\r\n",
-                (unsigned long)(DDL_ADC_SEQ_ReadConversionData(ADC, DDL_ADC_REG_RANK_3) * 3300U) /
+                (unsigned long)(DDL_ADC_SEQ_ReadConversionData(ADC, DDL_ADC_REG_RANK_3) * 5000U) /
                     4095U);
         }
     }

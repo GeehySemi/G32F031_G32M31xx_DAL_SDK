@@ -2,8 +2,8 @@
   *
   * @file    g32f031_ddl_atmr.h
   * @brief   Header file of ATMR DDL module.
-  * @version V1.0.1
-  * @date    2026-09-30
+  * @version V1.0.2
+  * @date    2026-11-26
   *
   * @attention
   *
@@ -352,6 +352,30 @@ typedef struct
                                       @note This bit-field can not be modified as long as LOCK level 1 has been
                                       programmed. */
 
+  uint8_t BreakFilter;           /*!< Specifies the break input filter coefficient.
+                                      This parameter can be a number between Min_Data = 0x00 and Max_Data = 0x3F.
+
+                                      This feature can be modified afterwards using unitary function
+                                      @ref DDL_ATMR_SetBrkFilter(). */
+
+  uint32_t BreakFilterState;     /*!< Specifies whether the digital break input filter is enabled.
+                                      This parameter can be a value of @ref ATMR_DDL_EC_BREAK_FILTER.
+
+                                      This feature can be modified afterwards using unitary functions
+                                      @ref DDL_ATMR_EnableBrkFilter() or @ref DDL_ATMR_DisableBrkFilter(). */
+
+  uint32_t AnalogBreakFilterState; /*!< Specifies whether the analog break input filter is enabled.
+                                      This parameter can be a value of @ref ATMR_DDL_EC_ANALOG_BREAK_FILTER.
+
+                                      This feature can be modified afterwards using unitary functions
+                                      @ref DDL_ATMR_EnableAnalogBrkFilter() or @ref DDL_ATMR_DisableAnalogBrkFilter(). */
+
+  uint32_t BreakSource;          /*!< Specifies the break input source.
+                                      This parameter can be a value of @ref ATMR_DDL_EC_BACKUPSOURCE.
+
+                                      This feature can be modified afterwards using unitary function
+                                      @ref DDL_ATMR_SetBreakSource(). */
+
   uint32_t AutomaticOutput;      /*!< Specifies whether the ATMR Automatic Output feature is enabled or not.
                                       This parameter can be a value of @ref ATMR_DDL_EC_AUTOMATICOUTPUT_ENABLE
 
@@ -633,6 +657,24 @@ typedef struct
   */
 #define DDL_ATMR_BREAK_POLARITY_LOW             0x00000000U           /*!< Break input BRK is active low */
 #define DDL_ATMR_BREAK_POLARITY_HIGH            ATMR_BDT_BRKPOL       /*!< Break input BRK is active high */
+/**
+  * @}
+  */
+
+/** @defgroup ATMR_DDL_EC_BREAK_FILTER Break input filter enable
+  * @{
+  */
+#define DDL_ATMR_BREAK_FILTER_DISABLE           0x00000000U             /*!< Digital break input filter disabled */
+#define DDL_ATMR_BREAK_FILTER_ENABLE            ATMR_BREAK_FILTEN       /*!< Digital break input filter enabled */
+/**
+  * @}
+  */
+
+/** @defgroup ATMR_DDL_EC_ANALOG_BREAK_FILTER Analog break input filter enable
+  * @{
+  */
+#define DDL_ATMR_ANALOG_BREAK_FILTER_DISABLE    0x00000000U             /*!< Analog break input filter disabled */
+#define DDL_ATMR_ANALOG_BREAK_FILTER_ENABLE     ATMR_BREAK_ANAFILTEN    /*!< Analog break input filter enabled */
 /**
   * @}
   */

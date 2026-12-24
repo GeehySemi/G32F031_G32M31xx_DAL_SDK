@@ -97,6 +97,41 @@
 
 <h1 id="update-history">Update History</h1>
 
+<!-- V1.0.4 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v104">
+    <label for="collapse-v104">V1.0.4 / 26-November-2026</label>
+    <div class="content">
+        <h2 id="main-changes-v104">Main Changes</h2>
+        <ul>
+            <li><strong>DDL Drivers</strong>
+                <ul>
+                    <li>Added break filter, analog break filter and break source to <strong>DDL_ATMR_BDT_Init</strong> and <strong>DDL_ATMR_BDT_StructInit</strong>. These fields are written while the break function is disabled.</li>
+                    <li>Fixed <strong>DDL_LPTMR_Init</strong> so the parameter check validates the LPTMR instance. The previous <strong>uint16_t</strong> prescaler comparison was always true and produced IAR warning Pe060.</li>
+                </ul>
+            </li>
+            <li><strong>Examples</strong>
+                <ul>
+                    <li>Added <strong>CMSIS_RTX</strong> for MDK, IAR and Eclipse.</li>
+                    <li>Fixed the <strong>CMSIS_RTX</strong> Eclipse build. GCC at <strong>-O0</strong> no longer rejects the Armv6-M SVC sequence that uses <strong>r7</strong>.</li>
+                    <li>Corrected ADC example voltage scaling from a 3.3 V reference to a 5.0 V reference.</li>
+                </ul>
+            </li>
+            <li><strong>Device Family Pack</strong>
+                <ul>
+                    <li>Updated <strong>Geehy.G32F031_DFP</strong> to V1.0.4.</li>
+                    <li>Implemented chip erase with page erase in the flash algorithm so DAP full-chip erase programming succeeds.</li>
+                </ul>
+            </li>
+            <li><strong>Utilities</strong>
+                <ul>
+                    <li>Updated <strong>target_G32F031.py</strong>. While the core is halted, ATMR, GTMR, BTMR, LPTMR, IWDT and WWDT counters are paused through <strong>SCU_DBG</strong> so a long debug halt does not reset the device.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
 <!-- V1.0.3 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v103">

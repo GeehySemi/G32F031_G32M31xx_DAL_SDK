@@ -2,8 +2,8 @@
   *
   * @file    g32f031_ddl_lptmr.c
   * @brief   LPTMR DDL module driver.
-  * @version V1.0.1
-  * @date    2026-09-30
+  * @version V1.0.2
+  * @date    2026-11-26
   *
   * @attention
   *
@@ -68,20 +68,6 @@
 /* Private variables ---------------------------------------------------------*/
 /* Private constants ---------------------------------------------------------*/
 /* Private macros ------------------------------------------------------------*/
-/** @addtogroup LPTMR_DDL_Private_Macros LPTMR Private Macros
-  * @{
-  */
-
- /* Check of parameters for configuration of LPTMR hierarchical scope:          */
-    /* LPTMR instance.                                                             */
-#define IS_DDL_LPTMR_PRESCALER(__LPTMR_INSTANCE__, __PRESCALER__)     \
-    (   ((__PRESCALER__) <= 0xFFFFUL) \
-    )
-
-/**
-  * @}
-  */
-
 /* Private function prototypes -----------------------------------------------*/
 /* Exported functions --------------------------------------------------------*/
 /** @addtogroup LPTMR_DDL_Exported_Functions LPTMR Exported Functions
@@ -146,7 +132,8 @@ void DDL_LPTMR_StructInit(DDL_LPTMR_InitTypeDef *LPTMR_InitStruct)
   */
 ErrorStatus DDL_LPTMR_Init(LPTMR_TypeDef *LPTMRx, DDL_LPTMR_InitTypeDef *LPTMR_InitStruct)
 {
-  ASSERT_PARAM(IS_DDL_LPTMR_PRESCALER(LPTMRx,LPTMR_InitStruct->Prescaler));
+  /* Check the parameters */
+  ASSERT_PARAM(IS_LPTMR_ALL_INSTANCE(LPTMRx));
 
   /* Set the Autoreload value */
   DDL_LPTMR_SetWakeUpValue(LPTMRx, LPTMR_InitStruct->WakeUpValue);

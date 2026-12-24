@@ -2,8 +2,8 @@
   *
   * @file    g32f031_ddl_atmr.c
   * @brief   ATMR DDL module driver.
-  * @version V1.0.1
-  * @date    2026-09-30
+  * @version V1.0.2
+  * @date    2026-11-26
   *
   * @attention
   *
@@ -118,6 +118,20 @@
 
 #define IS_DDL_ATMR_BREAK_POLARITY(__VALUE__) (((__VALUE__) == DDL_ATMR_BREAK_POLARITY_LOW) \
                                              || ((__VALUE__) == DDL_ATMR_BREAK_POLARITY_HIGH))
+
+#define IS_DDL_ATMR_BREAK_FILTER(__VALUE__)   ((__VALUE__) <= 0x3FU)
+
+#define IS_DDL_ATMR_BREAK_FILTER_STATE(__VALUE__) (((__VALUE__) == DDL_ATMR_BREAK_FILTER_DISABLE) \
+                                                || ((__VALUE__) == DDL_ATMR_BREAK_FILTER_ENABLE))
+
+#define IS_DDL_ATMR_ANALOG_BREAK_FILTER_STATE(__VALUE__) (((__VALUE__) == DDL_ATMR_ANALOG_BREAK_FILTER_DISABLE) \
+                                                       || ((__VALUE__) == DDL_ATMR_ANALOG_BREAK_FILTER_ENABLE))
+
+#define IS_DDL_ATMR_BREAK_SOURCE(__VALUE__) (((__VALUE__) == DDL_ATMR_BREAKSOURCE_BRK) \
+                                          || ((__VALUE__) == DDL_ATMR_BREAKSOURCE_COMP0) \
+                                          || ((__VALUE__) == DDL_ATMR_BREAKSOURCE_COMP1) \
+                                          || ((__VALUE__) == DDL_ATMR_BREAKSOURCE_COMP2) \
+                                          || ((__VALUE__) == DDL_ATMR_BREAKSOURCE_COMP3))
 
 #define IS_DDL_ATMR_AUTOMATIC_OUTPUT_STATE(__VALUE__) (((__VALUE__) == DDL_ATMR_AUTOMATICOUTPUT_DISABLE) \
                                                      || ((__VALUE__) == DDL_ATMR_AUTOMATICOUTPUT_ENABLE))
@@ -322,6 +336,10 @@ void DDL_ATMR_BDT_StructInit(DDL_ATMR_BDT_InitTypeDef *TMR_BDTInitStruct)
   TMR_BDTInitStruct->DeadTime1       = (uint8_t)0x00;
   TMR_BDTInitStruct->BreakState      = DDL_ATMR_BREAK_DISABLE;
   TMR_BDTInitStruct->BreakPolarity   = DDL_ATMR_BREAK_POLARITY_LOW;
+  TMR_BDTInitStruct->BreakFilter            = (uint8_t)0x00;
+  TMR_BDTInitStruct->BreakFilterState       = DDL_ATMR_BREAK_FILTER_DISABLE;
+  TMR_BDTInitStruct->AnalogBreakFilterState = DDL_ATMR_ANALOG_BREAK_FILTER_DISABLE;
+  TMR_BDTInitStruct->BreakSource            = DDL_ATMR_BREAKSOURCE_BRK;
   TMR_BDTInitStruct->AutomaticOutput = DDL_ATMR_AUTOMATICOUTPUT_DISABLE;
 }
 
@@ -342,6 +360,7 @@ void DDL_ATMR_BDT_StructInit(DDL_ATMR_BDT_InitTypeDef *TMR_BDTInitStruct)
 ErrorStatus DDL_ATMR_BDT_Init(ATMR_TypeDef *TMRx, DDL_ATMR_BDT_InitTypeDef *TMR_BDTInitStruct)
 {
   uint32_t tmpbdtr = 0;
+  __IO uint32_t tmpreg;
 
   /* Check the parameters */
   ASSERT_PARAM(IS_TMR_BREAK_INSTANCE(TMRx));
@@ -350,7 +369,21 @@ ErrorStatus DDL_ATMR_BDT_Init(ATMR_TypeDef *TMRx, DDL_ATMR_BDT_InitTypeDef *TMR_
   ASSERT_PARAM(IS_DDL_ATMR_LOCK_LEVEL(TMR_BDTInitStruct->LockLevel));
   ASSERT_PARAM(IS_DDL_ATMR_BREAK_STATE(TMR_BDTInitStruct->BreakState));
   ASSERT_PARAM(IS_DDL_ATMR_BREAK_POLARITY(TMR_BDTInitStruct->BreakPolarity));
+  ASSERT_PARAM(IS_DDL_ATMR_BREAK_FILTER(TMR_BDTInitStruct->BreakFilter));
+  ASSERT_PARAM(IS_DDL_ATMR_BREAK_FILTER_STATE(TMR_BDTInitStruct->BreakFilterState));
+  ASSERT_PARAM(IS_DDL_ATMR_ANALOG_BREAK_FILTER_STATE(TMR_BDTInitStruct->AnalogBreakFilterState));
+  ASSERT_PARAM(IS_DDL_ATMR_BREAK_SOURCE(TMR_BDTInitStruct->BreakSource));
   ASSERT_PARAM(IS_DDL_ATMR_AUTOMATIC_OUTPUT_STATE(TMR_BDTInitStruct->AutomaticOutput));
+
+  /* Program the filter and break source while the break function is disabled. */
+  CLEAR_BIT(TMRx->BDT, ATMR_BDT_BRKEN);
+  tmpreg = READ_REG(TMRx->BDT);
+  (void)tmpreg;
+  MODIFY_REG(TMRx->BREAK, ATMR_BREAK_FILT | ATMR_BREAK_FILTEN | ATMR_BREAK_ANAFILTEN,
+             ((uint32_t)TMR_BDTInitStruct->BreakFilter << ATMR_BREAK_FILT_Pos) |
+             TMR_BDTInitStruct->BreakFilterState |
+             TMR_BDTInitStruct->AnalogBreakFilterState);
+  MODIFY_REG(TMRx->CR1, ATMR_CR1_BCS, TMR_BDTInitStruct->BreakSource);
 
   /* Set the Lock level, the Break enable Bit and the Polarity, the OSSR State,
   the OSSI State, the dead time value and the Automatic Output Enable Bit */

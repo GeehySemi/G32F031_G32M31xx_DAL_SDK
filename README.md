@@ -1,20 +1,24 @@
-# G32F031_G32M31xx_DAL_SDK
-Official software development kit for Geehy G32F031, G32M3122, G32M3114, G32M3115 microcontrollers.
+# G32F031 G32M31xx DAL SDK
 
-## Current version
+Official software development kit for Geehy Semiconductor G32F031, G32M3122, G32M3114, G32M3115 microcontrollers.
 
-- SDK version: V1.0.3
-- Supported device: G32F031, G32M3122, G32M3114, G32M3115
-- Official package date: 20-October-2026
-- Release notes date: October 30th, 2026
-- Official download: [G32F031_G32M31xx_DAL_SDK_V1.0.3.zip](https://www.geehy.com/uploads/tool/G32F031_G32M31xx_DAL_SDK_V1.0.3.zip)
+## Package information
 
-## Supported development environments
-The package includes projects and resources for Keil MDK, IAR Embedded Workbench, and Eclipse/GCC, together with CMSIS, peripheral libraries, middleware, board support, and examples.
+- SDK version: V1.0.4
+- Release notes date: 2026-11-26
+- Website publication date: 2026-12-09
+- Official archive: [G32F031_G32M31xx_DAL_SDK_V1.0.4.zip](https://global.geehy.com/uploads/tool/G32F031_G32M31xx_DAL_SDK_V1.0.4.zip)
+- Archive size: 18,048,342 bytes
+- SHA-256: `51921272773c1ed06bc8baa9dad9c10f5a332b0edf21ee9adc9ecef0ace78595`
 
+## Getting started
+
+Use the board examples and device support resources supplied in this SDK. Refer to the official [release notes](Release_Notes.html) and documentation included in the package for supported development environments, device details and changes.
 
 ## License
 
-Use of this SDK is governed by the Geehy Semiconductor software license included in [license.txt](GEEHY_COPYRIGHT_NOTICE.txt), together with the applicable notices and third-party license files included in the repository.
+This SDK is governed by the original Geehy Semiconductor Software License Agreement included in [GEEHY COPYRIGHT NOTICE.txt](GEEHY%20COPYRIGHT%20NOTICE.txt). The Geehy-covered portions must be used with the corresponding Geehy devices; third-party components remain governed by their own licenses. All vendor copyright and license files are retained.
 
-Third-party and open-source components remain subject to their respective licenses. 
+## Source
+
+[Geehy official software development tools](https://global.geehy.com/design/software)

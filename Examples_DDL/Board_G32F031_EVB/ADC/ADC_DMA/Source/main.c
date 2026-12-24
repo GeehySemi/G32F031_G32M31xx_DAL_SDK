@@ -71,19 +71,19 @@ int main(void)
             {
                 printf("Loop%ld, RANK1: ADC CH0 Value: %d mV\r\n",
                        (unsigned long)i,
-                       ((adcConvValue[i][0] * 3300U) / 4095U));
+                       ((adcConvValue[i][0] * 5000U) / 4095U));
                 printf("Loop%ld, RANK2: ADC CH1 Value: %d mV\r\n",
                        (unsigned long)i,
-                       ((adcConvValue[i][1] * 3300U) / 4095U));
+                       ((adcConvValue[i][1] * 5000U) / 4095U));
                 printf("Loop%ld, RANK3: ADC CH1 Value: %d mV\r\n",
                        (unsigned long)i,
-                       ((adcConvValue[i][2] * 3300U) / 4095U));
+                       ((adcConvValue[i][2] * 5000U) / 4095U));
                 printf("Loop%ld, RANK4: ADC CH0 Value: %d mV\r\n",
                        (unsigned long)i,
-                       ((adcConvValue[i][3] * 3300U) / 4095U));
+                       ((adcConvValue[i][3] * 5000U) / 4095U));
                 printf("Loop%ld, RANK5: ADC CH1 Value: %d mV\r\n",
                        (unsigned long)i,
-                       ((adcConvValue[i][4] * 3300U) / 4095U));
+                       ((adcConvValue[i][4] * 5000U) / 4095U));
             }
             DDL_mDelay(1000);
             printf("\r\n");

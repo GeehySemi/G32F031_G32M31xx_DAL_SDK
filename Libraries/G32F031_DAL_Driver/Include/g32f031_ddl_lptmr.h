@@ -2,8 +2,8 @@
   *
   * @file    g32f031_ddl_lptmr.h
   * @brief   Header file of LPTMR DDL module.
-  * @version V1.0.1
-  * @date    2026-09-30
+  * @version V1.0.2
+  * @date    2026-11-26
   *
   * @attention
   *

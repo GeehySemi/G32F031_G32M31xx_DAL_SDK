@@ -345,6 +345,16 @@ __STATIC_INLINE t  __svc##f (t1 a1, t2 a2, t3 a3, t4 a4) {                     \
 
 //lint -esym(522,__svc*) "Functions '__svc*' are impure (side-effects)"
 
+/* Armv6-M passes the SVC function address in r7. GCC at -O0 reserves r7 as
+   the Thumb frame pointer and rejects that register variable ("r7 cannot be
+   used in 'asm' here"). Drop the frame pointer for the rest of this unit so
+   the inlined SVC sequence can use r7. */
+#if defined(__GNUC__) && !defined(__ARMCC_VERSION) && !defined(__clang__) && \
+   (((defined(__ARM_ARCH_6M__)      && (__ARM_ARCH_6M__      != 0)) || \
+     (defined(__ARM_ARCH_8M_BASE__) && (__ARM_ARCH_8M_BASE__ != 0))))
+#pragma GCC optimize ("omit-frame-pointer")
+#endif
+
 #if   ((defined(__ARM_ARCH_7M__)        && (__ARM_ARCH_7M__        != 0)) ||   \
        (defined(__ARM_ARCH_7EM__)       && (__ARM_ARCH_7EM__       != 0)) ||   \
        (defined(__ARM_ARCH_8M_MAIN__)   && (__ARM_ARCH_8M_MAIN__   != 0)) ||   \

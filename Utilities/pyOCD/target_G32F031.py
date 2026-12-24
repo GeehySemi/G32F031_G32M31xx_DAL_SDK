@@ -15,8 +15,29 @@
 # limitations under the License.
 
 from ...coresight.coresight_target import CoreSightTarget
+from ...core.target import Target
 from ...core.memory_map import (FlashRegion, RamRegion, MemoryMap)
 from ...debug.svd.loader import SVDFile
+
+# SCU base 0x40000400. KEY +0x00: write 0x87E4 to unlock.
+# LOCKFLG (bit16) is read-only: 0 = locked, 1 = writable.
+# DBG +0x04 resets to 0 and is cleared by system reset.
+# bit=1 pauses that counter while halted. bit2 is reserved.
+SCU_KEY = 0x40000400
+SCU_DBG = 0x40000404
+SCU_KEY_UNLOCK = 0x000087E4
+SCU_KEY_LOCKFLG = 0x00010000
+SCU_DBG_ATMRDBG = 0x00000001
+SCU_DBG_GTMRDBG = 0x00000002
+SCU_DBG_BTMR0DBG = 0x00000008
+SCU_DBG_BTMR1DBG = 0x00000010
+SCU_DBG_LPTMRDBG = 0x00000020
+SCU_DBG_IWDTDBG = 0x00000040
+SCU_DBG_WWDTDBG = 0x00000080
+SCU_DBG_PERIPH_PAUSE = (
+    SCU_DBG_ATMRDBG | SCU_DBG_GTMRDBG | SCU_DBG_BTMR0DBG | SCU_DBG_BTMR1DBG
+    | SCU_DBG_LPTMRDBG | SCU_DBG_IWDTDBG | SCU_DBG_WWDTDBG
+)  # 0x000000FB
 
 FLASH_ALGO = {
     'load_address' : 0x20000000,
@@ -91,6 +112,26 @@ class G32F031x8(CoreSightTarget):
     def __init__(self, session):
         super().__init__(session, self.MEMORY_MAP)
         self._svd_location = SVDFile.from_builtin("G32F031.svd")
+        # System reset clears SCU_DBG; re-apply after reset halt / breakpoints.
+        self.session.subscribe(self._on_debug_halt, Target.Event.POST_HALT)
+
+    def post_connect_hook(self):
+        self._pause_periph_in_debug()
+
+    def _on_debug_halt(self, notification):
+        self._pause_periph_in_debug()
+
+    def _pause_periph_in_debug(self):
+        key = self.read32(SCU_KEY)
+        locked = (key & SCU_KEY_LOCKFLG) == 0
+        if locked:
+            self.write32(SCU_KEY, SCU_KEY_UNLOCK)
+        dbg = self.read32(SCU_DBG)
+        new_dbg = dbg | SCU_DBG_PERIPH_PAUSE
+        if new_dbg != dbg:
+            self.write32(SCU_DBG, new_dbg)
+        if locked:
+            self.write32(SCU_KEY, SCU_KEY_LOCKFLG)
 
 class G32M3122x8(G32F031x8):
     pass

@@ -68,17 +68,17 @@ int main(void)
             nextTrigger = 0U;
             adcFinishFlg = 1;
             printf("Trigger0, RANK1: ADC CH0 Value: %d mV\r\n",
-                   ((adcConvValue[0][0] * 3300U) / 4095U));
+                   ((adcConvValue[0][0] * 5000U) / 4095U));
             printf("Trigger0, RANK2: ADC CH1 Value: %d mV\r\n",
-                   ((adcConvValue[0][1] * 3300U) / 4095U));
+                   ((adcConvValue[0][1] * 5000U) / 4095U));
             printf("Trigger1, RANK3: ADC CH1 Value: %d mV\r\n",
-                   ((adcConvValue[1][0] * 3300U) / 4095U));
+                   ((adcConvValue[1][0] * 5000U) / 4095U));
             printf("Trigger1, RANK4: ADC CH0 Value: %d mV\r\n",
-                   ((adcConvValue[1][1] * 3300U) / 4095U));
+                   ((adcConvValue[1][1] * 5000U) / 4095U));
             printf("Trigger2, RANK5: ADC CH0 Value: %d mV\r\n",
-                   ((adcConvValue[2][0] * 3300U) / 4095U));
+                   ((adcConvValue[2][0] * 5000U) / 4095U));
             printf("Trigger2, RANK6: ADC CH1 Value: %d mV\r\n",
-                   ((adcConvValue[2][1] * 3300U) / 4095U));
+                   ((adcConvValue[2][1] * 5000U) / 4095U));
         }
         if (adcFinishFlg)
         {

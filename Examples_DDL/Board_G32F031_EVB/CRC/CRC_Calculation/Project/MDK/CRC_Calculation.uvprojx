@@ -16,7 +16,7 @@
         <TargetCommonOption>
           <Device>G32F031K8</Device>
           <Vendor>Geehy</Vendor>
-          <PackID>Geehy.G32F031_DFP.1.0.3</PackID>
+          <PackID>Geehy.G32F031_DFP.1.0.4</PackID>
           <PackURL>https://global.geehy.com/uploads/tool/</PackURL>
           <Cpu>IRAM(0x20000000,0x2000) IROM(0x00000000,0x10000) CPUTYPE("Cortex-M0+") CLOCK(12000000) ELITTLE</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
@@ -138,7 +138,7 @@
           </Flash1>
           <bUseTDR>1</bUseTDR>
           <Flash2>BIN\UL2CM3.DLL</Flash2>
-          <Flash3></Flash3>
+          <Flash3>"" ()</Flash3>
           <Flash4></Flash4>
           <pFcarmOut></pFcarmOut>
           <pFcarmGrp></pFcarmGrp>
